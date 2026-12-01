@@ -1,0 +1,7 @@
+# ד5: טופס לסביבה "גדולה". רק מה ששונה מ-values.yaml
+# כל השאר - image, imagePullPolicy, nodePort, postgres, storage, resources - נלקח מ-values.yaml
+backend:
+  replicas: 3
+
+stats:
+  replicas: 2

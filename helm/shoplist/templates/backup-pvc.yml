@@ -1,0 +1,16 @@
+{{- if .Values.backup.enabled }}
+# ארונית נפרדת לגיבויים. הפתק keep שומר עליה גם אחרי uninstall
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: backup-pvc
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.backup.storage }}
+{{- end }}
