@@ -1,18 +1,14 @@
-# ShopList ב-Docker Compose: פקודה אחת מרימה את כל המערכת
-# הרשת נוצרת אוטומטית על ידי Compose, ולכן אין כאן שום הגדרת networks
 services:
 
-  # postgres: מסד הנתונים. הנתונים נשמרים ב-volume, כדי שישרדו מחיקה של ה-container
+  # postgres: מסד הנתונים, ה-backend מדבר איתו.
   postgres:
     image: postgres:15-alpine
     environment:
       POSTGRES_DB: shoplist
       POSTGRES_USER: shopuser
-      POSTGRES_PASSWORD: shoppass
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
-      # named volume: Docker מנהל אותה, והיא נשארת גם אחרי down
       - postgres-data:/var/lib/postgresql/data
-      # bind mount: הקובץ שלנו נכנס ל-container ורץ רק בהפעלה הראשונה
       - ../sql/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U shopuser -d shoplist"]
@@ -20,7 +16,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # backend: שרת ה-API בפייתון. מדבר עם postgres, ואליו פונים stats וה-Nginx
+  # backend: שרת ה-API ב-Python, מדבר עם postgres, ו-stats ו-frontend פונים אליו.
   backend:
     build:
       context: ../app/backend
@@ -28,12 +24,12 @@ services:
       DB_HOST: postgres
       DB_NAME: shoplist
       DB_USER: shopuser
-      DB_PASSWORD: shoppass
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
     depends_on:
       postgres:
         condition: service_healthy
 
-  # stats: שירות הסטטיסטיקות ב-Node. לא נוגע במסד — שואל את ה-backend ב-HTTP
+  # stats: שירות הסטטיסטיקה ב-Node.js, מדבר רק עם ה-backend.
   stats:
     build:
       context: ../app/stats
@@ -42,12 +38,10 @@ services:
     depends_on:
       - backend
 
-  # frontend: Nginx שמגיש את הדף, ומעביר בקשות API ל-backend ול-stats
-  # זה ה-service היחיד עם ports, כי הוא הדלת היחידה מהמחשב
+  # frontend: Nginx שמגיש את הדף לדפדפן ומעביר בקשות ל-backend ול-stats.
   frontend:
     build:
       context: ../app/frontend
-      # ד8: ה-frontend נבנה מה-multistage, כדי ששורת ה-Build: תופיע בתחתית הדף
       dockerfile: Dockerfile.multistage
     ports:
       - "8080:80"

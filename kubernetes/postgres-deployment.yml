@@ -21,8 +21,6 @@ spec:
           envFrom:
             - secretRef:
                 name: postgres-secret
-            - configMapRef:
-                name: postgres-init
           ports:
             - containerPort: 5432
           readinessProbe:

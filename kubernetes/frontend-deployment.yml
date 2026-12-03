@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: shoplist-frontend:local
+          image: shoplist-frontend:multi
           imagePullPolicy: Never
           ports:
             - containerPort: 80

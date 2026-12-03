@@ -1,5 +1,7 @@
 # ShopList: קורס DevOps 2027
 
+[![ShopList CI](https://github.com/xehchi/devops-2027-shoplist/actions/workflows/ci.yml/badge.svg)](https://github.com/xehchi/devops-2027-shoplist/actions/workflows/ci.yml)
+
 ברוכות הבאות! בריפו הזה נמצאים כל הקוד וכל החומר של הקורס.
 
 ShopList היא אפליקציה קטנה לניהול רשימת מוצרים. היא מלווה אותנו לאורך כל הקורס. האפליקציה עצמה לא משתנה. מה שמשתנה משיעור לשיעור זו **הדרך שבה מריצים אותה**: Docker, אחר כך Kubernetes, Helm ו-CI/CD, ובסוף פרויקט גמר שמחבר הכל.
@@ -124,5 +126,3 @@ echo 'export MSYS_NO_PATHCONV=1' >> ~/.bashrc
 ## עבודה עם Git בקורס
 
 עובדות רק על `main`: `git add`, `git commit` ו-`git push`. ה-push הולך לעותק שלכן (ה-fork), לא לריפו של המורה.
-
-

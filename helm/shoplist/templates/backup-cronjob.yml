@@ -1,5 +1,4 @@
 {{- if .Values.backup.enabled }}
-# CronJob: Job שרץ לפי שעון. כל לילה pg_dump, והקובץ נשמר בארונית של הגיבויים
 apiVersion: batch/v1
 kind: CronJob
 metadata:

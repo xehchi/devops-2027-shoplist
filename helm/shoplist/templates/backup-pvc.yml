@@ -1,5 +1,4 @@
 {{- if .Values.backup.enabled }}
-# ארונית נפרדת לגיבויים. הפתק keep שומר עליה גם אחרי uninstall
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

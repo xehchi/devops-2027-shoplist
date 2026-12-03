@@ -1,6 +1,4 @@
-# Compose ל-greeter: שני services מאותו Dockerfile, בשתי שפות
 services:
-
   # greeter בעברית: עונה Shalom, פתוח במחשב בפורט 9001
   greeter-he:
     build:
@@ -9,6 +7,9 @@ services:
       GREETING: Shalom
     ports:
       - "9001:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
 
   # greeter באנגלית: עונה Hello, פתוח במחשב בפורט 9002
   greeter-en:
@@ -18,3 +19,6 @@ services:
       GREETING: Hello
     ports:
       - "9002:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
